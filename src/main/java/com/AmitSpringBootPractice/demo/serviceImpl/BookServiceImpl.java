@@ -29,6 +29,13 @@ public class BookServiceImpl implements BookSerive {
     }
 
     @Override
+    public List<Book> addBook(Book book) {
+        List<Book> bookList = bookrepository.getBooklist();
+        bookList.add(book);
+        return bookList;
+    }
+
+    @Override
     public List<Book> deleteBookById(int id) {
        return bookrepository.deleteBookById(id);
     }

@@ -4,24 +4,40 @@ package com.AmitSpringBootPractice.demo.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+import static jakarta.persistence.GenerationType.SEQUENCE;
 
 @Entity
 public class Book {
     @Id
-    @GeneratedValue
-    private Integer id;
-    private String book_Name;
-    private String author;
-   private int price;
+    @GeneratedValue(strategy=SEQUENCE, generator="CUST_SEQ")
+    private int id;
 
-    public Book(Integer id, String book_Name, String author, int price) {
+    @NotBlank(message = "book name cannot be empty")
+    @Size(min = 2,max = 20,message = "book name should be atleast 2 characters")
+    private String book_Name;
+
+    @NotBlank(message = "author name cannot be emppty")
+    @Size(min = 2,max = 20,message = "book name should be atleast 2 characters")
+    private String author;
+
+    @Min(value = 20, message = "price cannot be less than 20")
+    @Max(value = 200,message = "Price cannot be more than 200")
+    private int price;
+
+
+    public Book(int id, String book_Name, String author, int price) {
         this.id = id;
         this.book_Name = book_Name;
         this.author = author;
         this.price = price;
     }
 
-    public Integer getId() {
+    public int getId() {
         return id;
     }
 
@@ -37,7 +53,7 @@ public class Book {
         return price;
     }
 
-    public void setId(Integer id) {
+    public void setId(int id) {
         this.id = id;
     }
 

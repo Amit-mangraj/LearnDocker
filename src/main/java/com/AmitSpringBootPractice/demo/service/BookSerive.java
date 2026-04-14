@@ -10,5 +10,6 @@ public interface BookSerive {
     List<Book> getBookList();
     Book getBookById(int id);
     Book updateBookBId(int id,Book book);
+    List<Book> addBook(Book book);
     List<Book> deleteBookById(int id);
 }
